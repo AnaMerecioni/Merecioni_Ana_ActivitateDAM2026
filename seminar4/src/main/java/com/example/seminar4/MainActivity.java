@@ -15,7 +15,11 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class MainActivity extends AppCompatActivity {
+    List<Maasina> listaM=new List<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,20 +33,28 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    public void culegeDate(View view) {
+    public void iauDate(View view) {
         EditText et = findViewById(R.id.id_nume_ET);
         CheckBox cb = findViewById(R.id.eStudent_CB);
         String nume = et.getText().toString();
         Boolean eStudent = cb.isChecked();
-        // trimite datele in alta activitate etc.
     }
-    //2 liniar layout orizontale
+    public void salvezMasina(View view) {
+        Masina masina = new Masina(this.getString(R.string.model), this.getString(R.string.marca), esteNoua, combustibil, nota, areAer);
+
+        Intent it = new Intent();
+        Bundle bundle = new Bundle();
+        bundle.putSerializable("masina", masina);
+        it.putExtras(bundle);
+        setResult(RESULT_OK, it);
+        finish();
+        listaM.add(masina);
+    }
 
     public void deschideAdaugare(View view)
     {
         Intent it = new Intent(this, ActivitateMasina.class);
-        startActivityForResult(it, 100);//request code - stiu de la care activitate primesc rasp
-    }
+        startActivityForResult(it, 100);}
 
     public void deschideAdaugareAI(View view)
     {
@@ -56,11 +68,8 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
         if ((requestCode == 100 || requestCode == 101) && resultCode == RESULT_OK && data != null)
         {
-            //iau obiectul din bundle-ul primit
             Bundle bundle = data.getExtras();
             Masina masina = (Masina) bundle.getSerializable("masina");
-
-            //il afisez prin toast si in TextView
             Toast.makeText(this, masina.toString(), Toast.LENGTH_LONG).show();
             TextView tv = findViewById(R.id.masina_TV);
             tv.setText(masina.toString());

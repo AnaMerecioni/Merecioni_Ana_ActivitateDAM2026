@@ -34,32 +34,25 @@ public class ActivitateMasina extends AppCompatActivity {
 
     public void salveazaMasina(View view)
     {
-        //preiau view-urile din layout
         EditText etModel = findViewById(R.id.model_ET);
         RadioGroup rgMarca = findViewById(R.id.marca_RG);
         CheckBox cbNoua = findViewById(R.id.esteNoua_CB);
         Spinner spCombustibil = findViewById(R.id.combustibil_SP);
         RatingBar rbNota = findViewById(R.id.nota_RB);
         Switch swAer = findViewById(R.id.aer_SW);
-
         String model = etModel.getText().toString();
         if (model.isEmpty())
         {
             Toast.makeText(this, R.string.eroare_model, Toast.LENGTH_SHORT).show();
             return;
         }
-        //marca = textul radio button-ului selectat
         RadioButton rbMarca = findViewById(rgMarca.getCheckedRadioButtonId());
         String marca = rbMarca.getText().toString();
         boolean esteNoua = cbNoua.isChecked();
         String combustibil = spCombustibil.getSelectedItem().toString();
         float nota = rbNota.getRating();
         boolean areAer = swAer.isChecked();
-
-        //creez obiectul din datele introduse
         Masina masina = new Masina(model, marca, esteNoua, combustibil, nota, areAer);
-
-        //intorc obiectul prin bundle (Masina e Serializable)
         Intent it = new Intent();
         Bundle bundle = new Bundle();
         bundle.putSerializable("masina", masina);
@@ -67,5 +60,10 @@ public class ActivitateMasina extends AppCompatActivity {
         setResult(RESULT_OK, it);
         finish();
     }
+    public void creezMasina()
+    {
+
+    }
+
 
 }
