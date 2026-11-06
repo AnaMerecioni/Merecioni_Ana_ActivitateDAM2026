@@ -55,15 +55,10 @@ public class ActivitateMasina extends AppCompatActivity {
         Masina masina = new Masina(model, marca, esteNoua, combustibil, nota, areAer);
         Intent it = new Intent();
         Bundle bundle = new Bundle();
-        bundle.putSerializable("masina", masina);
+        bundle.putParcelable("masina", masina);
         it.putExtras(bundle);
         setResult(RESULT_OK, it);
         finish();
     }
-    public void creezMasina()
-    {
-
-    }
-
 
 }

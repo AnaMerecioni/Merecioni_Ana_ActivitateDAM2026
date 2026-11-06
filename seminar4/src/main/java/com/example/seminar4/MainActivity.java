@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
-    List<Maasina> listaM=new List<>();
+    ArrayList<Masina> listaMasini = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,23 +33,7 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
-    public void iauDate(View view) {
-        EditText et = findViewById(R.id.id_nume_ET);
-        CheckBox cb = findViewById(R.id.eStudent_CB);
-        String nume = et.getText().toString();
-        Boolean eStudent = cb.isChecked();
-    }
-    public void salvezMasina(View view) {
-        Masina masina = new Masina(this.getString(R.string.model), this.getString(R.string.marca), esteNoua, combustibil, nota, areAer);
 
-        Intent it = new Intent();
-        Bundle bundle = new Bundle();
-        bundle.putSerializable("masina", masina);
-        it.putExtras(bundle);
-        setResult(RESULT_OK, it);
-        finish();
-        listaM.add(masina);
-    }
 
     public void deschideAdaugare(View view)
     {
@@ -70,9 +54,23 @@ public class MainActivity extends AppCompatActivity {
         {
             Bundle bundle = data.getExtras();
             Masina masina = (Masina) bundle.getSerializable("masina");
+            //pun masina in LISTA mea de masini
+            listaMasini.add(masina);
+
             Toast.makeText(this, masina.toString(), Toast.LENGTH_LONG).show();
             TextView tv = findViewById(R.id.masina_TV);
             tv.setText(masina.toString());
+
+
         }
+    }
+    //cu functia asta iau masina (pe care am primit-o din activitateMasina) din  lista si o trimit catre activitatea cu list view-ul
+    public void deschideLista(View view)
+    {
+        Intent it = new Intent(this, ActivitateListView.class);
+        Bundle bundle = new Bundle();
+        bundle.putParcelable("lista", listaMasini);   // trimit toată lista
+        it.putExtras(bundle);
+        startActivity(it);
     }
 }

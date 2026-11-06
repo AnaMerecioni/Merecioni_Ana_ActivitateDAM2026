@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ActivitateApartament">
+
+    <TextView
+        android:id="@+id/apartament_TV"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/titlu_adaugare" />
+
+    <EditText
+        android:id="@+id/adresa_ET"
+        android:layout_width="match_parent"
+        android:layout_height="74dp"
+        android:ems="10"
+        android:hint="@string/adresa"
+        android:inputType="text" />
+
+    <TextView
+        android:id="@+id/textView3"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:text="@string/oras" />
+
+    <RadioGroup
+        android:id="@+id/oras_RG"
+        android:layout_width="match_parent"
+        android:layout_height="151dp">
+
+        <RadioButton
+            android:id="@+id/bucuresti_RB"
+            android:layout_width="match_parent"
+            android:layout_height="59dp"
+            android:text="@string/bucuresti" />
+
+        <RadioButton
+            android:id="@+id/cluj_RB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cluj" />
+
+        <RadioButton
+            android:id="@+id/iasi_RB"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/iasi" />
+    </RadioGroup>
+
+    <CheckBox
+        android:id="@+id/balcon_CB"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/are_balcon" />
+
+    <TextView
+        android:id="@+id/textView5"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/numar_camere" />
+
+    <Spinner
+        android:id="@+id/camere_SP"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:entries="@array/tipuri_camere" />
+
+    <TextView
+        android:id="@+id/textView7"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/nota_de_la_utilizator" />
+
+    <RatingBar
+        android:id="@+id/nota_RB"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <Switch
+        android:id="@+id/mobilat_SW"
+        android:layout_width="match_parent"
+        android:layout_height="51dp"
+        android:text="@string/este_mobilat" />
+
+    <Button
+        android:id="@+id/button2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="salveazaApartament"
+        android:text="@string/salveaza" />
+
+</LinearLayout>

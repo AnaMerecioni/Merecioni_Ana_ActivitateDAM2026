@@ -49,4 +49,11 @@
         android:padding="8dp"
         android:text="@string/nicio_masina" />
 
+    <Button
+        android:id="@+id/button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:onClick="deschideLista"
+        android:text="@string/vezi_lista_masinilor" />
+
 </LinearLayout>

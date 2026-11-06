@@ -1,7 +1,11 @@
 package com.example.seminar4;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+import android.widget.BaseAdapter;
+
 import java.io.Serializable;
-public class Masina implements Serializable {
+public class Masina  implements Serializable {
     private String numeModel;
     private String marca;
     private boolean esteNoua;
@@ -19,6 +23,16 @@ public class Masina implements Serializable {
         this.notaDeLaUtilizator = notaDeLaUtilizator;
         this.areAerConditionat = areAerConditionat;
     }
+
+    protected Masina(Parcel in) {
+        numeModel = in.readString();
+        marca = in.readString();
+        esteNoua = in.readByte() != 0;
+        tipCombustibil = in.readString();
+        notaDeLaUtilizator = in.readFloat();
+        areAerConditionat = in.readByte() != 0;
+    }
+
 
     public String getNumeModel() {
         return numeModel;

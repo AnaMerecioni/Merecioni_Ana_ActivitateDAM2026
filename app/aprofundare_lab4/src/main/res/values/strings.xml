@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">aprofundare_lab4</string>
+    <string name="titlu_adaugare">Introduceti datele apartamentului</string>
+    <string name="oras">Oras</string>
+    <string name="adresa">Adresa</string>
+    <string name="are_balcon">are balcon</string>
+    <string name="iasi">Iasi</string>
+    <string name="cluj">Cluj</string>
+    <string name="bucuresti">Bucuresti</string>
+    <string name="nota_de_la_utilizator">nota de la utilizator</string>
+    <string name="este_mobilat">este mobilat</string>
+    <string name="salveaza">salveaza</string>
+    <string name="numar_camere">numar camere</string>
+    <string name="eroare_adresa">Introduceti adresa apartamentului</string>
+    <string name="adauga_apartament">adauga apartament</string>
+    <string name="adauga_apartament_ai">adauga apartament ai</string>
+    <string name="nu_a_fost_adaugat_niciun_apartament">Nu a fost adaugat niciun apartament</string>
+    <string name="vezi_lista">Vezi lista apartamentelor</string>
+    <string name="apartament_sters">Apartamentul a fost sters</string>
+    <string name="fara_balcon">fara_balcon\n</string>
+    <string name="cu_balcon">cu_balcon\n</string>
+    <string name="nemobilat">nemobilat\n</string>
+    <string name="mobilat">mobilat\n</string>
+    <string-array name="tipuri_camere">
+        <item>Garsoniera</item>
+        <item>2 camere</item>
+        <item>3 camere</item>
+        <item>4+ camere</item>
+    </string-array>
+</resources>

@@ -15,6 +15,8 @@
     <string name="salveaza">Salveaza</string>
     <string name="nicio_masina">Nu a fost adaugata nicio masina</string>
     <string name="eroare_model">Introduceti modelul masinii</string>
+    <string name="vezi_lista_masinilor">vezi lista masinilor</string>
+    <string name="masina_stearsa">masina a fost stearsa\n</string>
 
     <!-- lista statica pentru Spinner -->
     <string-array name="tipuri_combustibil">
