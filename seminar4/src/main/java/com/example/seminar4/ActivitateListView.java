@@ -32,7 +32,7 @@ public class ActivitateListView extends AppCompatActivity {
         });
         //iau lista din main activity din bundle ul trimis
         Bundle bundle=getIntent().getExtras();
-        listaMasini=(ArrayList<Masina>) bundle.getSerializable("lista");
+        listaMasini = bundle.getParcelableArrayList("lista");
 
         //iau locul de pe ecran al list view-ului, imi fac un adaptor care primeste activ curenta, cum arata un rand, si lista si adaptorul asta il dau listview ului care stie cum sa ia din el
         ListView lv = findViewById(R.id.masini_LV);

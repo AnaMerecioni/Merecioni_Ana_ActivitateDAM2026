@@ -56,4 +56,10 @@
         android:onClick="deschideLista"
         android:text="@string/vezi_lista_masinilor" />
 
+    <Button
+        android:id="@+id/imagini_BTN"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Deschide Imagini" />
+
 </LinearLayout>

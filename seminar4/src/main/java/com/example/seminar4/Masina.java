@@ -5,7 +5,7 @@ import android.os.Parcelable;
 import android.widget.BaseAdapter;
 
 import java.io.Serializable;
-public class Masina  implements Serializable {
+public class Masina  implements Parcelable {
     private String numeModel;
     private String marca;
     private boolean esteNoua;
@@ -33,6 +33,33 @@ public class Masina  implements Serializable {
         areAerConditionat = in.readByte() != 0;
     }
 
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeString(numeModel);
+        dest.writeString(marca);
+        dest.writeByte((byte) (esteNoua ? 1 : 0));
+        dest.writeString(tipCombustibil);
+        dest.writeFloat(notaDeLaUtilizator);
+        dest.writeByte((byte) (areAerConditionat ? 1 : 0));
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<Masina> CREATOR = new Creator<Masina>() {
+        @Override
+        public Masina createFromParcel(Parcel in) {
+            return new Masina(in);
+        }
+
+        @Override
+        public Masina[] newArray(int size) {
+            return new Masina[size];
+        }
+    };
 
     public String getNumeModel() {
         return numeModel;

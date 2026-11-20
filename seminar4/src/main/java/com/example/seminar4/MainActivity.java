@@ -3,6 +3,7 @@ package com.example.seminar4;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -31,46 +32,51 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+
+        Button btnI = findViewById(R.id.imagini_BTN);
+        btnI.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent it = new Intent(MainActivity.this, ActivitateLvImagini.class);
+                startActivity(it);
+            }
+        });
     }
 
+public void deschideAdaugare(View view)
+{
+    Intent it = new Intent(this, ActivitateMasina.class);
+    startActivityForResult(it, 100);}
 
+public void deschideAdaugareAI(View view)
+{
+    Intent it = new Intent(this, ActivitateMasinaAI.class);
+    startActivityForResult(it, 101);
+}
 
-    public void deschideAdaugare(View view)
+@Override
+public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data)
+{
+    super.onActivityResult(requestCode, resultCode, data);
+    if ((requestCode == 100 || requestCode == 101) && resultCode == RESULT_OK && data != null)
     {
-        Intent it = new Intent(this, ActivitateMasina.class);
-        startActivityForResult(it, 100);}
+        Bundle bundle = data.getExtras();
+        Masina masina = bundle.getParcelable("masina");
+        listaMasini.add(masina);
 
-    public void deschideAdaugareAI(View view)
-    {
-        Intent it = new Intent(this, ActivitateMasinaAI.class);
-        startActivityForResult(it, 101);
+        Toast.makeText(this, masina.toString(), Toast.LENGTH_LONG).show();
+        TextView tv = findViewById(R.id.masina_TV);
+        tv.setText(masina.toString());
+
+
     }
-
-    @Override
-    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data)
-    {
-        super.onActivityResult(requestCode, resultCode, data);
-        if ((requestCode == 100 || requestCode == 101) && resultCode == RESULT_OK && data != null)
-        {
-            Bundle bundle = data.getExtras();
-            Masina masina = (Masina) bundle.getSerializable("masina");
-            //pun masina in LISTA mea de masini
-            listaMasini.add(masina);
-
-            Toast.makeText(this, masina.toString(), Toast.LENGTH_LONG).show();
-            TextView tv = findViewById(R.id.masina_TV);
-            tv.setText(masina.toString());
-
-
-        }
-    }
-    //cu functia asta iau masina (pe care am primit-o din activitateMasina) din  lista si o trimit catre activitatea cu list view-ul
-    public void deschideLista(View view)
-    {
-        Intent it = new Intent(this, ActivitateListView.class);
-        Bundle bundle = new Bundle();
-        bundle.putParcelable("lista", listaMasini);   // trimit toată lista
-        it.putExtras(bundle);
-        startActivity(it);
-    }
+}
+public void deschideLista(View view)
+{
+    Intent it = new Intent(this, ActivitateListView.class);
+    Bundle bundle = new Bundle();
+    bundle.putParcelableArrayList("lista", listaMasini);   // trimit toată lista
+    it.putExtras(bundle);
+    startActivity(it);
+}
 }
