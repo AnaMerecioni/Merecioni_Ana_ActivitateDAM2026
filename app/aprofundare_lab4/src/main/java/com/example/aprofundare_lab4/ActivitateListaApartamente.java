@@ -21,7 +21,7 @@ import java.util.ArrayList;
 
 public class ActivitateListaApartamente extends AppCompatActivity {
     ArrayList<Apartament> listaApartamente;
-    ArrayAdapter<Apartament> adapter;
+    ApartamentAdapter adapter;
     int idModificat = 0;
 
     @Override
@@ -37,7 +37,7 @@ public class ActivitateListaApartamente extends AppCompatActivity {
 
         //iau lista trimisa din MainActivity
         Bundle bundle = getIntent().getExtras();
-        listaApartamente = (ArrayList<Apartament>) bundle.getParcelable("lista");
+        listaApartamente = bundle.getParcelableArrayList("lista");
 
         //leg lista de ListView printr-un adapter (afiseaza toString() pentru fiecare apartament)
         ListView lv = findViewById(R.id.apartamente_LV);
@@ -45,21 +45,17 @@ public class ActivitateListaApartamente extends AppCompatActivity {
         adapter = new ApartamentAdapter(listaApartamente, this, R.layout.row_apartament);
         lv.setAdapter(adapter);
 
-        //click pe un element -> il afisez in Toast
+        //click pe un element -> deschid modificarea lui
         lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
                 Apartament apartament = listaApartamente.get(position);
-                Toast.makeText(ActivitateListaApartamente.this, apartament.toString(), Toast.LENGTH_SHORT).show();
-                /*inloc toast ul cu o activitate de modificare a acelui continut care era afisat in toast
-                //deschid activitatea de adaugare si ii trimit apartamentul selectat
-Intent it = new Intent(ActivitateListaApartamente.this, ActivitateApartament.class);
-Bundle bundle = new Bundle();
-bundle.putParcelable("apartament", listaApartamente.get(position));
-it.putExtras(bundle);
-idModificat = position;              //tin minte ce pozitie modific
-startActivityForResult(it, 200);
-                 */
+                Intent it = new Intent(ActivitateListaApartamente.this, ActivitateApartament.class);
+                Bundle bundle = new Bundle();
+                bundle.putParcelable("apartament", apartament);
+                it.putExtras(bundle);
+                idModificat = position;
+                startActivityForResult(it, 200);
             }
         });
 
@@ -74,13 +70,14 @@ startActivityForResult(it, 200);
             }
         });
     }
-}
-@Override
-protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-    super.onActivityResult(requestCode, resultCode, data);
-    if (requestCode == 200 && resultCode == RESULT_OK && data != null) {
-        Apartament apartament = data.getExtras().getParcelable("apartament");
-        listaApartamente.set(idModificat, apartament);   //INLOCUIESC, nu adaug
-        adapter.notifyDataSetChanged();
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 200 && resultCode == RESULT_OK && data != null) {
+            Apartament apartament = data.getExtras().getParcelable("apartament");
+            listaApartamente.set(idModificat, apartament);   //INLOCUIESC, nu adaug
+            adapter.notifyDataSetChanged();
+        }
     }
 }

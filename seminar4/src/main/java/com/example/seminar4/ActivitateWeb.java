@@ -1,5 +1,6 @@
 package com.example.seminar4;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -23,10 +24,12 @@ public class ActivitateWeb extends AppCompatActivity {
             return insets;
         });
 
-        WebView wv = findViewById(R.id.infoImag_Wv);
-        wv.getSettings().setJavaScriptEnabled(true);
-        wv.setWebViewClient(new WebViewClient()); // deschide in aplicatie, nu in Chrome
-        String link = getIntent().getStringExtra("link");
+        Intent it = getIntent();
+        String link = it.getStringExtra("link");
+
+        WebView wv = findViewById(R.id.webView);
+        wv.setWebViewClient(new WebViewClient());
+
         wv.loadUrl(link);
     }
 }

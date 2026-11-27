@@ -29,40 +29,42 @@ public class ActivitateApartament extends AppCompatActivity {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
-            //ca sa modific unul primit
-            Intent it = getIntent();
-            if (it.hasExtra("apartament")) {
-                Apartament apartament = it.getExtras().getParcelable("apartament");
+        });
 
-                EditText etAdresa = findViewById(R.id.adresa_ET);
-                RadioGroup rgOras = findViewById(R.id.oras_RG);
-                CheckBox cbBalcon = findViewById(R.id.balcon_CB);
-                Spinner spCamere = findViewById(R.id.camere_SP);
-                RatingBar rbNota = findViewById(R.id.nota_RB);
-                Switch swMobilat = findViewById(R.id.mobilat_SW);
+        //ca sa modific unul primit
+        Intent it = getIntent();
+        if (it.hasExtra("apartament")) {
+            Apartament apartament = it.getExtras().getParcelable("apartament");
 
-                etAdresa.setText(apartament.getAdresa());
-                cbBalcon.setChecked(apartament.isAreBalcon());
-                rbNota.setRating(apartament.getNota());
-                swMobilat.setChecked(apartament.isEsteMobilat());
+            EditText etAdresa = findViewById(R.id.adresa_ET);
+            RadioGroup rgOras = findViewById(R.id.oras_RG);
+            CheckBox cbBalcon = findViewById(R.id.balcon_CB);
+            Spinner spCamere = findViewById(R.id.camere_SP);
+            RatingBar rbNota = findViewById(R.id.nota_RB);
+            Switch swMobilat = findViewById(R.id.mobilat_SW);
 
-                //bifez RadioButton-ul care are textul orasului
-                for (int i = 0; i < rgOras.getChildCount(); i++) {
-                    RadioButton rb = (RadioButton) rgOras.getChildAt(i);
-                    if (rb.getText().toString().equals(apartament.getOras())) {
-                        rb.setChecked(true);
-                    }
-                }
+            etAdresa.setText(apartament.getAdresa());
+            cbBalcon.setChecked(apartament.isAreBalcon());
+            rbNota.setRating(apartament.getNota());
+            swMobilat.setChecked(apartament.isEsteMobilat());
 
-                //selectez in Spinner elementul cu numarul de camere
-                for (int i = 0; i < spCamere.getCount(); i++) {
-                    if (spCamere.getItemAtPosition(i).toString().equals(apartament.getNrCamere())) {
-                        spCamere.setSelection(i);
-                    }
+            //bifez RadioButton-ul care are textul orasului
+            for (int i = 0; i < rgOras.getChildCount(); i++) {
+                RadioButton rb = (RadioButton) rgOras.getChildAt(i);
+                if (rb.getText().toString().equals(apartament.getOras())) {
+                    rb.setChecked(true);
                 }
             }
-        });
+
+            //selectez in Spinner elementul cu numarul de camere
+            for (int i = 0; i < spCamere.getCount(); i++) {
+                if (spCamere.getItemAtPosition(i).toString().equals(apartament.getNrCamere())) {
+                    spCamere.setSelection(i);
+                }
+            }
+        }
     }
+
     public void salveazaApartament(View view)
     {
         //preiau view-urile din layout

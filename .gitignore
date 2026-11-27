@@ -13,3 +13,6 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# cheie API AccuWeather
+app/modulapi/src/main/res/values/secrets.xml

@@ -10,27 +10,8 @@ import android.widget.TextView;
 
 import java.util.List;
 
-public class ApartamentAdapter implements BaseAdapter {
+public class ApartamentAdapter extends BaseAdapter {
 
-    @Override
-    public int getCount() {
-        return 0;
-    }
-
-    @Override
-    public Object getItem(int position) {
-        return null;
-    }
-
-    @Override
-    public long getItemId(int position) {
-        return 0;
-    }
-
-    @Override
-    public View getView(int position, View convertView, ViewGroup parent) {
-        return null;
-    }
     private List<Apartament> apartamente;
     private Context ctx;
     private int resursaLayout;//cum arata un rand
@@ -40,6 +21,22 @@ public class ApartamentAdapter implements BaseAdapter {
         this.ctx = ctx;
         this.resursaLayout = resursaLayout;
     }
+
+    @Override
+    public int getCount() {
+        return apartamente.size();
+    }
+
+    @Override
+    public Object getItem(int i) {
+        return apartamente.get(i);
+    }
+
+    @Override
+    public long getItemId(int i) {
+        return i;
+    }
+
     @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         //incarc layout-ul unui rand
@@ -71,5 +68,5 @@ public class ApartamentAdapter implements BaseAdapter {
         notaRB.setRating(apartament.getNota());
 
         return v;// dau randul listview ului
-
+    }
 }

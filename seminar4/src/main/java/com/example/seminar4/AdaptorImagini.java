@@ -12,23 +12,23 @@ import java.util.List;
 
 public class AdaptorImagini extends BaseAdapter {
     private Context ctx;
-    private List<ImaginiMasina> listaImagini;
     private int resursaLayout;
+    private List<ImaginiMasina> lista;
 
-    public AdaptorImagini(Context ctx, List<ImaginiMasina> listaImagini, int resursaLayout) {
+    public AdaptorImagini(Context ctx, int resursaLayout, List<ImaginiMasina> lista) {
         this.ctx = ctx;
-        this.listaImagini = listaImagini;
         this.resursaLayout = resursaLayout;
+        this.lista = lista;
     }
 
     @Override
     public int getCount() {
-        return listaImagini.size();
+        return lista.size();
     }
 
     @Override
     public Object getItem(int i) {
-        return listaImagini.get(i);
+        return lista.get(i);
     }
 
     @Override
@@ -39,14 +39,12 @@ public class AdaptorImagini extends BaseAdapter {
     @Override
     public View getView(int i, View view, ViewGroup viewGroup) {
         View v = LayoutInflater.from(ctx).inflate(resursaLayout, viewGroup, false);
-        ImageView img = v.findViewById(R.id.imagine_row_IV);
-        TextView descriere = v.findViewById(R.id.descriere_row_TV);
+        ImageView imagineIV = v.findViewById(R.id.imagineIV);
+        TextView descriereTV = v.findViewById(R.id.descriereTV);
 
-        ImaginiMasina im = listaImagini.get(i);
-        descriere.setText(im.getTextAfisat());
-        if (im.getImag() != null) {
-            img.setImageBitmap(im.getImag());
-        }
+        ImaginiMasina im = lista.get(i);
+        imagineIV.setImageBitmap(im.getImagine());
+        descriereTV.setText(im.getTextAfisat());
         return v;
     }
 }

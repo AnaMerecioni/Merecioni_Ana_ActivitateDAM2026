@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">Modul API</string>
+    <string name="hint_oras">Numele orasului</string>
+    <string name="btn_vreme">Afiseaza vremea</string>
+    <string-array name="optiuni_zile">
+        <item>1 zi</item>
+        <item>5 zile</item>
+    </string-array>
+</resources>
