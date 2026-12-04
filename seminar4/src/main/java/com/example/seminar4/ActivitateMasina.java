@@ -52,7 +52,11 @@ public class ActivitateMasina extends AppCompatActivity {
         String combustibil = spCombustibil.getSelectedItem().toString();
         float nota = rbNota.getRating();
         boolean areAer = swAer.isChecked();
+
         Masina masina = new Masina(model, marca, esteNoua, combustibil, nota, areAer);
+        int idNou = (int) MasiniDB.getInstance(this).masinaDao().insereaza(masina);
+        masina.setId((int) idNou);
+
         Intent it = new Intent();
         Bundle bundle = new Bundle();
         bundle.putParcelable("masina", masina);

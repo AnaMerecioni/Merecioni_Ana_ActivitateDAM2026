@@ -20,6 +20,7 @@ public class ActivitateListView extends AppCompatActivity {
 
     ArrayList<Masina> listaMasini;
     ArrayAdapter<Masina> adapter;
+    MasinaDao dao;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -30,9 +31,25 @@ public class ActivitateListView extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
-        //iau lista din main activity din bundle ul trimis
         Bundle bundle=getIntent().getExtras();
         listaMasini = bundle.getParcelableArrayList("lista");
+
+        dao = MasiniDB.getInstance(this).masinaDao();
+        List<Masina> dinBaza = dao.selecteazaToate();
+        for (Masina m : dinBaza) {
+            boolean exista = false;
+            for (Masina x : listaMasini) {
+                if (x.getId() == m.getId()) {
+                    exista = true;
+                }
+            }
+            if (!exista) {
+                listaMasini.add(m);
+            }
+        }
+        int total = dao.numara();
+        List<Masina> masinaBaza = dao.selecteazaDupaMarca("Dacia");
+        Toast.makeText(this,total+ masinaBaza.size(), Toast.LENGTH_LONG).show();
 
         //iau locul de pe ecran al list view-ului, imi fac un adaptor care primeste activ curenta, cum arata un rand, si lista si adaptorul asta il dau listview ului care stie cum sa ia din el
         ListView lv = findViewById(R.id.masini_LV);

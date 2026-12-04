@@ -4,8 +4,15 @@ import android.os.Parcel;
 import android.os.Parcelable;
 import android.widget.BaseAdapter;
 
+import androidx.room.Entity;
+import androidx.room.Ignore;
+import androidx.room.PrimaryKey;
+
 import java.io.Serializable;
+@Entity(tableName = "masini")
 public class Masina  implements Parcelable {
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String numeModel;
     private String marca;
     private boolean esteNoua;
@@ -23,8 +30,20 @@ public class Masina  implements Parcelable {
         this.notaDeLaUtilizator = notaDeLaUtilizator;
         this.areAerConditionat = areAerConditionat;
     }
-
+    /*public Masina(String numeModel, String marca, boolean esteNoua,
+                  String tipCombustibil, float notaDeLaUtilizator,
+                  boolean areAerConditionat,int id) {
+        this.numeModel = numeModel;
+        this.marca = marca;
+        this.esteNoua = esteNoua;
+        this.tipCombustibil = tipCombustibil;
+        this.notaDeLaUtilizator = notaDeLaUtilizator;
+        this.areAerConditionat = areAerConditionat;
+        this.id=id;
+    }*/
+    @Ignore
     protected Masina(Parcel in) {
+        id=in.readInt();
         numeModel = in.readString();
         marca = in.readString();
         esteNoua = in.readByte() != 0;
@@ -36,6 +55,7 @@ public class Masina  implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(id);
         dest.writeString(numeModel);
         dest.writeString(marca);
         dest.writeByte((byte) (esteNoua ? 1 : 0));
@@ -60,6 +80,12 @@ public class Masina  implements Parcelable {
             return new Masina[size];
         }
     };
+    public int getId() {
+        return id;
+    }
+    public void setId(int id) {
+        this.id = id;
+    }
 
     public String getNumeModel() {
         return numeModel;
