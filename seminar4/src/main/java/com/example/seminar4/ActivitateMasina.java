@@ -18,6 +18,9 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 public class ActivitateMasina extends AppCompatActivity {
 
     @Override
@@ -63,6 +66,8 @@ public class ActivitateMasina extends AppCompatActivity {
         it.putExtras(bundle);
         setResult(RESULT_OK, it);
         finish();
+        //salveazaInFisier(masina);
     }
+
 
 }

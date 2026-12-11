@@ -1,5 +1,6 @@
 package com.example.seminar4;
 
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -51,26 +52,22 @@ public class ActivitateListView extends AppCompatActivity {
         List<Masina> masinaBaza = dao.selecteazaDupaMarca("Dacia");
         Toast.makeText(this,total+ masinaBaza.size(), Toast.LENGTH_LONG).show();
 
-        //iau locul de pe ecran al list view-ului, imi fac un adaptor care primeste activ curenta, cum arata un rand, si lista si adaptorul asta il dau listview ului care stie cum sa ia din el
+        //iau locul de pe ecran al list view ului, imi fac un adaptor care primeste activ curenta, cum arata un rand, si lista si adaptorul asta il dau listview ului care stie cum sa ia din el
         ListView lv = findViewById(R.id.masini_LV);
         adapter = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, listaMasini);
         lv.setAdapter(adapter);
-        //scriu doar lv.setOnItemClickListener(new On si aleg OnItemClickListener
-        lv.setOnItemClickListener(new AdapterView.OnItemClickListener() {
-            @Override
-            public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
-                Masina masina = listaMasini.get(position);//am luat masina pe care s a apasat
-                Toast.makeText(ActivitateListView.this, masina.toString(), Toast.LENGTH_SHORT).show();
-            }
-        });
-
-
         lv.setOnItemLongClickListener(new AdapterView.OnItemLongClickListener() {
             @Override
             public boolean onItemLongClick(AdapterView<?> parent, View view, int position, long id) {
-                listaMasini.remove(position);
-                adapter.notifyDataSetChanged();
-                Toast.makeText(ActivitateListView.this, R.string.masina_stearsa, Toast.LENGTH_SHORT).show();
+                //Masina masina = listaMasini.get(position);//am luat masina pe care s a apasat
+                //Toast.makeText(ActivitateListView.this, masina.toString(), Toast.LENGTH_SHORT).show();
+                Masina masina = listaMasini.get(position);
+                SharedPreferences sp;
+                sp = getSharedPreferences("favorite", MODE_PRIVATE);
+                SharedPreferences.Editor editor = sp.edit();
+                editor.putString(String.valueOf(masina.getId()), masina.toString());
+                editor.commit();
+                Toast.makeText(ActivitateListView.this,"Adaugata la favorite",Toast.LENGTH_SHORT).show();
                 return true;
             }
         });

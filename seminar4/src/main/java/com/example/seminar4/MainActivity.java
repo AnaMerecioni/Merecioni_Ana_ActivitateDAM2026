@@ -4,20 +4,24 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
-import android.widget.CheckBox;
-import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.io.BufferedReader;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.ArrayList;
-import java.util.List;
 
 public class MainActivity extends AppCompatActivity {
     ArrayList<Masina> listaMasini = new ArrayList<>();
@@ -75,8 +79,37 @@ public void deschideLista(View view)
 {
     Intent it = new Intent(this, ActivitateListView.class);
     Bundle bundle = new Bundle();
-    bundle.putParcelableArrayList("lista", listaMasini);   // trimit toată lista
+    bundle.putParcelableArrayList("lista", listaMasini);
     it.putExtras(bundle);
     startActivity(it);
 }
+    public void citesteDinFisier(View view) {
+        try {
+            FileInputStream fis = openFileInput("masini.txt");
+            InputStreamReader isr = new InputStreamReader(fis);
+            BufferedReader reader = new BufferedReader(isr);
+            String mesaj = "";
+            String linie;
+            while ((linie = reader.readLine()) != null)
+            {
+                mesaj = mesaj + linie + "\n";
+            }
+            Toast.makeText(this, mesaj,Toast.LENGTH_LONG).show();
+            fis.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    public void salveazaInFisier(Masina masina) {
+        try{
+            FileOutputStream fos;
+            fos = openFileOutput("masini.txt", MODE_PRIVATE);
+            fos.write(masina.toString().getBytes());
+            fos.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 }
