@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">Planificator călătorii</string>
+    <string name="adauga_calatorie">Adaugă călătorie</string>
+    <string name="nicio_calatorie">Nu ai nicio călătorie încă.</string>
+    <string name="perioada">%1$s – %2$s</string>
+    <string name="detalii_rand">%1$.0f € · %2$s · %3$s</string>
+    <string name="confirmata">confirmată</string>
+    <string name="neconfirmata">neconfirmată</string>
+    <string name="sterge_titlu">Ștergi călătoria?</string>
+    <string name="sterge_mesaj">Călătoria la %1$s va fi ștearsă definitiv.</string>
+    <string name="sterge">Șterge</string>
+    <string name="renunta">Renunță</string>
+    <string name="destinatie">Destinație</string>
+    <string name="alege_plecarea">Alege data plecării</string>
+    <string name="alege_intoarcerea">Alege data întoarcerii</string>
+    <string name="data_plecare">Plecare: %1$s</string>
+    <string name="data_intoarcere">Întoarcere: %1$s</string>
+    <string name="buget">Buget (EUR)</string>
+    <string name="cazare">Cazare</string>
+    <string name="hotel">Hotel</string>
+    <string name="apartament">Apartament</string>
+    <string name="hostel">Hostel</string>
+    <string name="calatorie_confirmata">Călătorie confirmată</string>
+    <string name="salveaza">Salvează</string>
+    <string name="eroare_date">Alege data plecării și data întoarcerii</string>
+    <string name="eroare_ordine">Întoarcerea nu poate fi înaintea plecării</string>
+    <string name="eroare_buget">Introdu un buget mai mare decât 0</string>
+</resources>
