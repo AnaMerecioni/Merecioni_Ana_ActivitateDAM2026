@@ -6,7 +6,6 @@ import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.ListView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 
@@ -29,8 +28,11 @@ public class MainActivity extends ActivitateBaza {
         ListView lv = findViewById(R.id.calatorii_LV);
         lv.setAdapter(adapter);
         lv.setEmptyView(findViewById(R.id.gol_TV));
-        lv.setOnItemClickListener((parent, view, position, id) ->
-                Toast.makeText(this, listaCalatorii.get(position).toString(), Toast.LENGTH_SHORT).show());
+        lv.setOnItemClickListener((parent, view, position, id) -> {
+            Intent it = new Intent(this, ActivitateDetalii.class);
+            it.putExtra(ActivitateDetalii.ID_CALATORIE, listaCalatorii.get(position).getId());
+            startActivity(it);
+        });
         lv.setOnItemLongClickListener((parent, view, position, id) -> {
             confirmaStergerea(listaCalatorii.get(position));
             return true;

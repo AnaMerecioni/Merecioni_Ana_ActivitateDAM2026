@@ -30,4 +30,6 @@
     <string name="ordonare">Ordonarea călătoriilor</string>
     <string name="dupa_data">După data plecării</string>
     <string name="dupa_buget">După buget</string>
+    <string name="detalii">Detalii călătorie</string>
+    <string name="cazare_stare">%1$s · %2$s</string>
 </resources>

@@ -29,6 +29,10 @@
             android:name=".ActivitateSetari"
             android:exported="false"
             android:label="@string/setari" />
+        <activity
+            android:name=".ActivitateDetalii"
+            android:exported="false"
+            android:label="@string/detalii" />
     </application>
 
 </manifest>
