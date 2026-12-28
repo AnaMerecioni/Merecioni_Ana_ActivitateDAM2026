@@ -25,6 +25,10 @@
             android:exported="false"
             android:label="@string/adauga_calatorie"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ActivitateSetari"
+            android:exported="false"
+            android:label="@string/setari" />
     </application>
 
 </manifest>

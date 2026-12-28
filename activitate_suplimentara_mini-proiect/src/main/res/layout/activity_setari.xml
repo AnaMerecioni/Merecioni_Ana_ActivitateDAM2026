@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/bara_TB"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plecare_implicita" />
+
+        <Spinner
+            android:id="@+id/plecare_SP"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/ordonare" />
+
+        <RadioGroup
+            android:id="@+id/ordonare_RG"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RadioButton
+                android:id="@+id/data_RB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dupa_data" />
+
+            <RadioButton
+                android:id="@+id/buget_RB"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/dupa_buget" />
+        </RadioGroup>
+
+        <Button
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:onClick="salveazaSetari"
+            android:text="@string/salveaza" />
+    </LinearLayout>
+</LinearLayout>

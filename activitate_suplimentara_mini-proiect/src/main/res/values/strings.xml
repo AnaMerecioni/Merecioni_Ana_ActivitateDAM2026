@@ -25,4 +25,9 @@
     <string name="eroare_date">Alege data plecării și data întoarcerii</string>
     <string name="eroare_ordine">Întoarcerea nu poate fi înaintea plecării</string>
     <string name="eroare_buget">Introdu un buget mai mare decât 0</string>
+    <string name="setari">Setări</string>
+    <string name="plecare_implicita">Oraș de plecare implicit</string>
+    <string name="ordonare">Ordonarea călătoriilor</string>
+    <string name="dupa_data">După data plecării</string>
+    <string name="dupa_buget">După buget</string>
 </resources>

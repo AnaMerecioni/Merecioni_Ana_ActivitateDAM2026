@@ -2,6 +2,8 @@ package com.example.activitate_suplimentara_mini_proiect;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -43,8 +45,24 @@ public class MainActivity extends ActivitateBaza {
 
     private void incarcaCalatorii() {
         listaCalatorii.clear();
-        listaCalatorii.addAll(dao.selecteazaDupaData());
+        listaCalatorii.addAll(Setari.isDupaBuget(this)
+                ? dao.selecteazaDupaBuget() : dao.selecteazaDupaData());
         adapter.notifyDataSetChanged();
+    }
+
+    @Override
+    public boolean onCreateOptionsMenu(Menu menu) {
+        getMenuInflater().inflate(R.menu.meniu_principal, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.setari) {
+            startActivity(new Intent(this, ActivitateSetari.class));
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
     }
 
     public void deschideAdaugare(View view) {

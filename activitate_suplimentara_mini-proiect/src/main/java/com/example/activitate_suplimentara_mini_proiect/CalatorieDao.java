@@ -15,6 +15,9 @@ public interface CalatorieDao {
     @Query("SELECT * FROM calatorii ORDER BY dataPlecare")
     List<Calatorie> selecteazaDupaData();
 
+    @Query("SELECT * FROM calatorii ORDER BY buget")
+    List<Calatorie> selecteazaDupaBuget();
+
     @Delete
     void sterge(Calatorie calatorie);
 }
