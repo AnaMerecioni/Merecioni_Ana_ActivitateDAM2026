@@ -32,4 +32,8 @@
     <string name="dupa_buget">După buget</string>
     <string name="detalii">Detalii călătorie</string>
     <string name="cazare_stare">%1$s · %2$s</string>
+    <string name="vreme_titlu">Vremea acum</string>
+    <string name="vremea">%1$.0f °C (minim %2$.0f, maxim %3$.0f)</string>
+    <string name="eroare_vreme">Vremea nu este disponibilă</string>
+    <string name="se_incarca">Se încarcă…</string>
 </resources>
