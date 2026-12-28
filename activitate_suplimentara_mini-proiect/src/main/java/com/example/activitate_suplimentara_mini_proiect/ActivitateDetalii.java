@@ -1,8 +1,10 @@
 package com.example.activitate_suplimentara_mini_proiect;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.view.View;
 import android.widget.TextView;
 
 import org.json.JSONException;
@@ -72,5 +74,11 @@ public class ActivitateDetalii extends ActivitateBaza {
                 tvVreme.setText(rezultat);
             });
         });
+    }
+
+    public void deschideOras(View view) {
+        Intent it = new Intent(this, ActivitateWeb.class);
+        it.putExtra(ActivitateWeb.ORAS, calatorie.getDestinatie());
+        startActivity(it);
     }
 }

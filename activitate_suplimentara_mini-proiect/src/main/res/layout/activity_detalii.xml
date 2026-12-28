@@ -38,6 +38,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/se_incarca" />
+
+            <Button
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:onClick="deschideOras"
+                android:text="@string/despre_oras" />
         </LinearLayout>
     </ScrollView>
 </LinearLayout>

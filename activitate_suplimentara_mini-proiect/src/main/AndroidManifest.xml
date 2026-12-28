@@ -33,6 +33,10 @@
             android:name=".ActivitateDetalii"
             android:exported="false"
             android:label="@string/detalii" />
+        <activity
+            android:name=".ActivitateWeb"
+            android:exported="false"
+            android:label="@string/despre_oras" />
     </application>
 
 </manifest>

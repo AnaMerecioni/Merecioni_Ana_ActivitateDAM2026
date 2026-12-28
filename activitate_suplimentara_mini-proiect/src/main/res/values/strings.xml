@@ -36,4 +36,5 @@
     <string name="vremea">%1$.0f °C (minim %2$.0f, maxim %3$.0f)</string>
     <string name="eroare_vreme">Vremea nu este disponibilă</string>
     <string name="se_incarca">Se încarcă…</string>
+    <string name="despre_oras">Despre oraș</string>
 </resources>
