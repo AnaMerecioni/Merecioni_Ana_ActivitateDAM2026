@@ -39,11 +39,30 @@
                 android:layout_height="wrap_content"
                 android:text="@string/se_incarca" />
 
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="@string/zbor_titlu"
+                android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+            <TextView
+                android:id="@+id/zbor_TV"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/zbor_BTN"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:onClick="deschideZboruri"
+                android:text="@string/cauta_zbor" />
+
             <Button
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
                 android:onClick="deschideOras"
                 android:text="@string/despre_oras" />
         </LinearLayout>

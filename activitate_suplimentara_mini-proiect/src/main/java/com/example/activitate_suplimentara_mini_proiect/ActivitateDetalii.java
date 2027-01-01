@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.widget.Button;
 import android.widget.TextView;
 
 import org.json.JSONException;
@@ -44,10 +45,33 @@ public class ActivitateDetalii extends ActivitateBaza {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        if (calatorie != null) {
+            afiseazaZborul();
+        }
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         executor.shutdownNow();
         handler.removeCallbacksAndMessages(null);
+    }
+
+    private void afiseazaZborul() {
+        Zbor zbor = CalatoriiDB.getInstance(this).zborDao().selecteaza(calatorie.getId());
+        TextView tvZbor = findViewById(R.id.zbor_TV);
+        Button btnZbor = findViewById(R.id.zbor_BTN);
+
+        if (zbor == null) {
+            tvZbor.setText(R.string.fara_zbor);
+            btnZbor.setText(R.string.cauta_zbor);
+        } else {
+            tvZbor.setText(getString(R.string.companie_zbor, zbor.getCompanie(), zbor.getNumarZbor())
+                    + "\n" + ZborAdapter.descriere(this, zbor));
+            btnZbor.setText(R.string.schimba_zborul);
+        }
     }
 
     private void incarcaVremea() {
@@ -74,6 +98,12 @@ public class ActivitateDetalii extends ActivitateBaza {
                 tvVreme.setText(rezultat);
             });
         });
+    }
+
+    public void deschideZboruri(View view) {
+        Intent it = new Intent(this, ActivitateZboruri.class);
+        it.putExtra(ID_CALATORIE, calatorie.getId());
+        startActivity(it);
     }
 
     public void deschideOras(View view) {

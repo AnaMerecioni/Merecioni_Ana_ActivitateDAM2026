@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/bara_TB"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/plecare_din" />
+
+        <Spinner
+            android:id="@+id/plecare_SP"
+            android:layout_width="match_parent"
+            android:layout_height="48dp" />
+
+        <CheckBox
+            android:id="@+id/directe_CB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/doar_directe" />
+
+        <Button
+            android:id="@+id/cauta_BTN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:onClick="cautaZboruri"
+            android:text="@string/cauta" />
+
+        <TextView
+            android:id="@+id/mesaj_TV"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingVertical="8dp" />
+    </LinearLayout>
+
+    <ListView
+        android:id="@+id/zboruri_LV"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="@null" />
+</LinearLayout>

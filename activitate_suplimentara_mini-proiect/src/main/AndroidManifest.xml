@@ -26,17 +26,22 @@
             android:label="@string/adauga_calatorie"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ActivitateSetari"
-            android:exported="false"
-            android:label="@string/setari" />
-        <activity
             android:name=".ActivitateDetalii"
             android:exported="false"
             android:label="@string/detalii" />
         <activity
+            android:name=".ActivitateZboruri"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:label="@string/zboruri" />
+        <activity
             android:name=".ActivitateWeb"
             android:exported="false"
             android:label="@string/despre_oras" />
+        <activity
+            android:name=".ActivitateSetari"
+            android:exported="false"
+            android:label="@string/setari" />
     </application>
 
 </manifest>

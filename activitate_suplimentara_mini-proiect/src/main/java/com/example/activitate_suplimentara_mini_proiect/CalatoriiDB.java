@@ -12,6 +12,8 @@ public abstract class CalatoriiDB extends RoomDatabase {
 
     public abstract CalatorieDao calatorieDao();
 
+    public abstract ZborDao zborDao();
+
     public static CalatoriiDB getInstance(Context context) {
         if (instanta == null) {
             instanta = Room.databaseBuilder(context.getApplicationContext(), CalatoriiDB.class, "calatorii.db")
